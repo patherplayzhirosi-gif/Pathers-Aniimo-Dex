@@ -22,6 +22,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -34,13 +36,7 @@ jobs:
           mkdir -p app/src/main/java/com/pather/aniimodex
           mkdir -p app/src/main/res/values
 
-          if [ -f "Pathers_Aniimo_Dex_V1_0_Prismana_Fixed.html" ]; then
-            cp "Pathers_Aniimo_Dex_V1_0_Prismana_Fixed.html" app/src/main/assets/index.html
-          else
-            echo "HTML file not found"
-            ls -la
-            exit 1
-          fi
+          cp "Pathers_Aniimo_Dex_V1_0_Prismana_Fixed.html" app/src/main/assets/index.html
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -91,8 +87,7 @@ jobs:
               <application
                   android:theme="@style/AppTheme"
                   android:label="Pather's Aniimo Dex"
-                  android:icon="@android:drawable/sym_def_app_icon"
-                  android:usesCleartextTraffic="true">
+                  android:icon="@android:drawable/sym_def_app_icon">
                   <activity
                       android:name=".MainActivity"
                       android:exported="true">
@@ -162,4 +157,3 @@ jobs:
         with:
           name: Pathers-Aniimo-Dex-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
